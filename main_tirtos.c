@@ -38,21 +38,32 @@
 
 /* POSIX Header files */
 #include <pthread.h>
+#include <ti/sysbios/knl/Task.h>
 
 /* RTOS header files */
 #include <ti/sysbios/BIOS.h>
 
 #include <ti/drivers/Board.h>
 
+#include "ti_drivers_config.h"
+
 extern void *mainThread(void *arg0);
+
+extern void appTaskFxn(uintptr_t arg0, uintptr_t arg1);
+
+#define APP_TASK_STACK_SIZE  2048
+#define APP_TASK_PRI         1
 
 /* Stack size in bytes */
 #define THREADSTACKSIZE 1024
 
+static Task_Struct appTaskStruct;
+static uint8_t appTaskStack[APP_TASK_STACK_SIZE];
+
 /*
  *  ======== main ========
  */
-int (void)
+int main(void)
 {
     pthread_t thread;
     pthread_attr_t attrs;
@@ -81,6 +92,14 @@ int (void)
         /* pthread_create() failed */
         while (1) {}
     }
+
+     Task_Params params;
+    Task_Params_init(&params);
+    params.stack = appTaskStack;
+    params.stackSize = sizeof(appTaskStack);
+    params.priority = APP_TASK_PRI;
+
+    Task_construct(&appTaskStruct, appTaskFxn, &params, NULL);
 
     BIOS_start();
 
