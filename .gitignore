@@ -1,0 +1,24 @@
+# Build output
+Debug/
+Release/
+
+# CCS metadata
+.settings/
+.cproject
+.project
+
+# SysConfig generated files (se regeneran)
+syscfg/
+*.syscfg.log
+*.syscfg.json
+
+# Binaries
+*.out
+*.hex
+*.bin
+Generated_Binaries/
+
+# OS / editor stuff
+.vscode/
+.DS_Store
+Thumbs.db
